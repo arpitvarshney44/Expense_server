@@ -8,6 +8,8 @@ import { fileURLToPath } from 'url'
 import expenseRoutes from './routes/expenses.js'
 import incomeRoutes from './routes/incomes.js'
 import userRoutes from './routes/users.js'
+import transactionRoutes from './routes/transactions.js'
+import budgetRoutes from './routes/budgets.js'
 
 dotenv.config()
 
@@ -26,6 +28,8 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 app.use('/api/expenses', expenseRoutes)
 app.use('/api/incomes', incomeRoutes)
 app.use('/api/users', userRoutes)
+app.use('/api/transactions', transactionRoutes)
+app.use('/api/budgets', budgetRoutes)
 
 // MongoDB connection
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/expense-tracker')
